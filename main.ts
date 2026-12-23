@@ -32,7 +32,12 @@ function decide(order, size, ceiling, capacity, seat) {
   else if (slack <= 0.5) frac = 0.65;
   else if (slack <= 1) frac = 0.5;
   else if (slack <= 2) frac = 0.38;
-  else frac = 0.28;
+  else if (slack <= 4) frac = 0.28;
+  // Capacity far exceeds what the remaining orders can absorb, so
+  // unused slots will expire worthless: shave the bid closer to cost
+  // to win more cheap orders instead of holding out for margin.
+  else if (slack <= 8) frac = 0.18;
+  else frac = 0.12;
 
   // Late in the game unused capacity expires worthless, so lean
   // cheaper to convert it rather than holding out for a high margin.
